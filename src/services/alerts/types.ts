@@ -165,3 +165,78 @@ export interface GHLTaskCreate {
   dueDate: Date;
   priority?: 'low' | 'medium' | 'high';
 }
+
+/**
+ * Alert types for notification system
+ */
+export type AlertType = 'new_opportunity' | 'high_priority' | 'digest';
+export type AlertPriority = 'high' | 'medium' | 'low';
+
+/**
+ * Alert details for notification content
+ */
+export interface AlertDetails {
+  contactName: string;
+  contactCompany: string | null;
+  contactTitle: string | null;
+  memberName: string;
+  memberBusiness: string;
+  triggerReason: string;
+  matchScore: number;
+  suggestedLanguage: string;
+  contactUrl: string | null;
+  linkedInUrl: string | null;
+}
+
+/**
+ * Alert entity for notifications
+ */
+export interface Alert {
+  id: string;
+  opportunityId: string;
+  type: AlertType;
+  priority: AlertPriority;
+  title: string;
+  summary: string;
+  details: AlertDetails;
+  createdAt: number;
+  sentAt: number | null;
+}
+
+/**
+ * Digest summary statistics
+ */
+export interface DigestSummary {
+  totalOpportunities: number;
+  byMember: Array<{ memberName: string; count: number }>;
+  highPriorityCount: number;
+}
+
+/**
+ * Alert digest containing multiple alerts
+ */
+export interface AlertDigest {
+  id: string;
+  alerts: Alert[];
+  period: { start: number; end: number };
+  summary: DigestSummary;
+  createdAt: number;
+}
+
+/**
+ * Opportunity with additional details for alert building
+ */
+export interface OpportunityWithDetails extends ReferralOpportunity {
+  member?: {
+    id: string;
+    name: string;
+    businessName: string | null;
+  };
+  contact?: {
+    id: string;
+    name: string;
+    company: string | null;
+    jobTitle: string | null;
+    linkedInUrl: string | null;
+  };
+}
