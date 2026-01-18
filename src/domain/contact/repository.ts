@@ -117,6 +117,18 @@ export class ContactRepository {
   }
 
   /**
+   * Find a contact by source and sourceId
+   */
+  async findBySourceId(source: string, sourceId: string): Promise<Contact | null> {
+    const row = this.db
+      .select()
+      .from(contacts)
+      .where(and(eq(contacts.source, source), eq(contacts.sourceId, sourceId)))
+      .get();
+    return row ? this.rowToContact(row) : null;
+  }
+
+  /**
    * Find contacts by name (case-insensitive partial match)
    */
   async findByName(name: string): Promise<Contact[]> {

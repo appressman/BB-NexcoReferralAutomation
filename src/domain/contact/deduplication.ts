@@ -121,3 +121,60 @@ export function findBestMatch(
 
   return bestMatch;
 }
+
+/**
+ * Find potential duplicates for a contact among existing contacts
+ */
+export function findDuplicateContacts(
+  contacts: Contact[],
+  input: CreateContactInput
+): { contact: Contact; confidence: number }[] {
+  const duplicates: { contact: Contact; confidence: number }[] = [];
+
+  for (const contact of contacts) {
+    const result = isDuplicateCandidate(contact, input);
+    if (result.isDuplicate) {
+      duplicates.push({ contact, confidence: result.confidence });
+    }
+  }
+
+  // Sort by confidence descending
+  return duplicates.sort((a, b) => b.confidence - a.confidence);
+}
+
+/**
+ * Calculate overall similarity between two contact data objects
+ */
+export function calculateOverallSimilarity(
+  data1: { name: string; email?: string | null; company?: string | null; linkedInUrl?: string | null },
+  data2: { name: string; email?: string | null; company?: string | null; linkedInUrl?: string | null }
+): number {
+  // Exact LinkedIn URL match
+  if (data1.linkedInUrl && data2.linkedInUrl && data1.linkedInUrl === data2.linkedInUrl) {
+    return 1.0;
+  }
+
+  // Exact email match
+  if (data1.email && data2.email && data1.email.toLowerCase() === data2.email.toLowerCase()) {
+    return 1.0;
+  }
+
+  // Calculate weighted similarity
+  let totalWeight = 0;
+  let weightedSimilarity = 0;
+
+  // Name similarity (weight: 0.5)
+  const nameSim = calculateNameSimilarity(data1.name, data2.name);
+  weightedSimilarity += nameSim * 0.5;
+  totalWeight += 0.5;
+
+  // Company similarity (weight: 0.3)
+  if (data1.company && data2.company) {
+    const companySim = calculateNameSimilarity(data1.company, data2.company);
+    weightedSimilarity += companySim * 0.3;
+    totalWeight += 0.3;
+  }
+
+  // Normalize by actual weights used
+  return totalWeight > 0 ? weightedSimilarity / totalWeight : 0;
+}
