@@ -67,4 +67,53 @@ export function runMigrations(db: DrizzleDB): void {
 
   db.run(sql`CREATE INDEX IF NOT EXISTS idx_trigger_definitions_member_id ON trigger_definitions(member_id)`);
   db.run(sql`CREATE INDEX IF NOT EXISTS idx_trigger_definitions_type ON trigger_definitions(trigger_type)`);
+
+  // Create contacts table
+  db.run(sql`
+    CREATE TABLE IF NOT EXISTS contacts (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      first_name TEXT,
+      last_name TEXT,
+      email TEXT,
+      phone TEXT,
+      company TEXT,
+      job_title TEXT,
+      linkedin_id TEXT,
+      linkedin_url TEXT,
+      estimated_birth_year INTEGER,
+      location TEXT,
+      source TEXT NOT NULL,
+      source_id TEXT,
+      metadata TEXT,
+      last_interaction_at INTEGER,
+      created_at INTEGER NOT NULL,
+      updated_at INTEGER NOT NULL
+    )
+  `);
+
+  db.run(sql`CREATE UNIQUE INDEX IF NOT EXISTS idx_contacts_linkedin_id ON contacts(linkedin_id) WHERE linkedin_id IS NOT NULL`);
+  db.run(sql`CREATE INDEX IF NOT EXISTS idx_contacts_name ON contacts(name)`);
+  db.run(sql`CREATE INDEX IF NOT EXISTS idx_contacts_email ON contacts(email) WHERE email IS NOT NULL`);
+  db.run(sql`CREATE INDEX IF NOT EXISTS idx_contacts_source ON contacts(source)`);
+
+  // Create contact_events table
+  db.run(sql`
+    CREATE TABLE IF NOT EXISTS contact_events (
+      id TEXT PRIMARY KEY,
+      contact_id TEXT NOT NULL REFERENCES contacts(id) ON DELETE CASCADE,
+      event_type TEXT NOT NULL,
+      event_date INTEGER NOT NULL,
+      title TEXT,
+      description TEXT,
+      raw_data TEXT,
+      source TEXT,
+      detected_at INTEGER NOT NULL,
+      created_at INTEGER NOT NULL
+    )
+  `);
+
+  db.run(sql`CREATE INDEX IF NOT EXISTS idx_contact_events_contact_id ON contact_events(contact_id)`);
+  db.run(sql`CREATE INDEX IF NOT EXISTS idx_contact_events_type ON contact_events(event_type)`);
+  db.run(sql`CREATE INDEX IF NOT EXISTS idx_contact_events_detected_at ON contact_events(detected_at)`);
 }
