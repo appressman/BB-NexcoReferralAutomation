@@ -1,0 +1,6 @@
+/**
+ * Alerts service module exports
+ */
+
+export * from './types.js';
+export * from './opportunity-generator.js';
