@@ -116,4 +116,29 @@ export function runMigrations(db: DrizzleDB): void {
   db.run(sql`CREATE INDEX IF NOT EXISTS idx_contact_events_contact_id ON contact_events(contact_id)`);
   db.run(sql`CREATE INDEX IF NOT EXISTS idx_contact_events_type ON contact_events(event_type)`);
   db.run(sql`CREATE INDEX IF NOT EXISTS idx_contact_events_detected_at ON contact_events(detected_at)`);
+
+  // Create referral_tracking table
+  db.run(sql`
+    CREATE TABLE IF NOT EXISTS referral_tracking (
+      id TEXT PRIMARY KEY,
+      opportunity_id TEXT,
+      from_member_id TEXT NOT NULL,
+      to_member_id TEXT NOT NULL,
+      contact_id TEXT NOT NULL,
+      referred_at INTEGER NOT NULL,
+      outcome TEXT NOT NULL,
+      outcome_at INTEGER,
+      outcome_notes TEXT,
+      follow_up_date INTEGER,
+      notes TEXT,
+      created_at INTEGER NOT NULL,
+      updated_at INTEGER NOT NULL
+    )
+  `);
+
+  db.run(sql`CREATE INDEX IF NOT EXISTS idx_referral_tracking_from_member_id ON referral_tracking(from_member_id)`);
+  db.run(sql`CREATE INDEX IF NOT EXISTS idx_referral_tracking_to_member_id ON referral_tracking(to_member_id)`);
+  db.run(sql`CREATE INDEX IF NOT EXISTS idx_referral_tracking_contact_id ON referral_tracking(contact_id)`);
+  db.run(sql`CREATE INDEX IF NOT EXISTS idx_referral_tracking_outcome ON referral_tracking(outcome)`);
+  db.run(sql`CREATE INDEX IF NOT EXISTS idx_referral_tracking_referred_at ON referral_tracking(referred_at)`);
 }
