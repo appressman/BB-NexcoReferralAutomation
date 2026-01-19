@@ -1,76 +1,62 @@
-# NOVA Core Referral Automation
+# neXco Referral Strategy Generator
 
-An automated system for identifying and tracking referral opportunities within your neXco NOVA Core chapter network.
+Generate comprehensive referral strategy reports for your neXco chapter in minutes.
 
-## Overview
+## What This Tool Does
 
-This system monitors your network for trigger events that indicate when someone might need services from one of your chapter members. It automates the identification of referral opportunities, generates alerts, and tracks your referral activity to help you maintain quarterly engagement goals.
+This tool automatically creates a referral strategy document for your neXco chapter by:
 
-## Features
+1. Scraping your chapter's member directory
+2. Extracting member profiles and contact information
+3. Generating a structured report with:
+   - Member profiles and services
+   - Ideal referral profiles (templates to customize)
+   - Trigger events to monitor
+   - Referral language suggestions
+   - Automation criteria for tracking
 
-- **Member Profile Management**: Store and manage NOVA Core member profiles with detailed referral criteria
-- **Multi-Source Data Ingestion**: Import contacts from LinkedIn, neXco profiles, and CSV files
-- **Trigger Detection**: Automatically detect job changes, life events, and keyword matches
-- **Opportunity Matching**: Match contacts to members based on configurable rules
-- **Alert System**: Receive email notifications and digests about new opportunities
-- **Referral Tracking**: Record referrals and track outcomes
-- **Reporting**: Generate quarterly engagement reports and cross-referral analytics
+**See an example:** [NOVA Core Referral Strategy](https://docs.google.com/document/d/1tPGfehOL5U9kDkdzaGG45oQDUDoeGjhVOuWUFNVNKEs/edit?usp=sharing)
 
-## Documentation
+## Quick Start
 
-- [BLUEPRINT.md](./BLUEPRINT.md) - System architecture and design
-- [IMPLEMENTATION_CHUNKS.md](./IMPLEMENTATION_CHUNKS.md) - Development phases and chunks
-- [PROMPTS.md](./PROMPTS.md) - TDD implementation prompts
-- [TODO.md](./TODO.md) - Implementation checklist
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 20+
-- npm or yarn
-
-### Installation
+### 1. Install
 
 ```bash
 # Install dependencies
 npm install
 
-# Set up environment
-cp .env.example .env
-# Edit .env with your configuration
-
-# Initialize database
-npm run db:migrate
-
-# Seed member data
-npm run db:seed
+# Install browser
+npx playwright install chromium
 ```
 
-### Usage
+### 2. Generate Your Report
 
 ```bash
-# Sync members from neXco
-npm run cli sync nexco <chapter-url>
-
-# Import contacts from CSV
-npm run cli import contacts <file.csv>
-
-# Scan for opportunities
-npm run cli scan
-
-# Send alerts
-npm run cli alerts send
-
-# Generate quarterly report
-npm run cli report quarterly
-
-# Start API server
-npm run start:api
-
-# Start with job scheduler
-npm run start
+npx tsx scripts/generate-referral-strategy.ts https://members.nexconational.com/your-chapter/ output.md
 ```
+
+**Example:**
+```bash
+npx tsx scripts/generate-referral-strategy.ts https://members.nexconational.com/loudoun-b2b/ loudoun-strategy.md
+```
+
+### 3. Customize the Report
+
+Open the generated `.md` file and fill in the template sections with details about each member's:
+- Ideal referral profile
+- Trigger events to monitor
+- Referral language
+
+## Full Documentation
+
+- **[INSTALL.md](./INSTALL.md)** - Complete installation and usage guide
+- **[BLUEPRINT.md](./BLUEPRINT.md)** - Future features and architecture (not implemented yet)
+
+## Requirements
+
+- Node.js 20 or higher
+- Internet connection
+- Your chapter's neXco member directory URL
 
 ## Project Structure
 
